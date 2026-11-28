@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, model_validator
 
 # Jours de la semaine : 0 = lundi ... 6 = dimanche (comme date.weekday() en Python).
 # Point encore ouvert dans le contrat : si l'équipe choisit 0 = dimanche,
-# seule la fonction menu_est_servi() de models/rules.py est à adapter.
+# seule la fonction menu_est_servi() de regles.py est à adapter.
 Weekday = int
 
 
