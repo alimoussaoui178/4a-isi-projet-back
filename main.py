@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from database import init_db
 from routers import auth, closing_days, menus, orders, products, users
@@ -40,7 +41,7 @@ app.add_middleware(
 )
 
 # Toutes les routes de l'API sont sous /api (voir le contrat).
-# La racine / sera réservée au front, servi plus tard en fichiers statiques.
+# La racine / est réservée au front (voir la fin du fichier).
 api = APIRouter(prefix="/api")
 
 
@@ -60,3 +61,16 @@ api.include_router(menus.router)
 api.include_router(closing_days.router)
 
 app.include_router(api)
+
+# Front servi en fichiers statiques sur la racine / (même origine que l'API : pas de CORS).
+# Le dossier vient du dépôt 4a-isi-projet-front, ajouté en sous-module git dans front/.
+# Chemin modifiable avec la variable POLIEATHECK_FRONT_DIR.
+# Monté APRÈS /api : les routes de l'API restent prioritaires sur les fichiers du front.
+FRONT_DIR = os.getenv("POLIEATHECK_FRONT_DIR", "front")
+
+if os.path.isdir(FRONT_DIR):
+    # html=True : / renvoie index.html, et /page/ renvoie page/index.html
+    app.mount("/", StaticFiles(directory=FRONT_DIR, html=True), name="front")
+else:
+    # Pas de dossier front : l'API démarre quand même, seul / répond 404.
+    print(f"Front non servi : dossier « {FRONT_DIR} » introuvable.")
