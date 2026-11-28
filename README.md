@@ -23,10 +23,12 @@ Stack : Python 3.11, [FastAPI](https://fastapi.tiangolo.com/), [SQLModel](https:
 À faire une seule fois, après le clone :
 
 ```bash
-git clone https://github.com/alimoussaoui178/4a-isi-projet-back.git
+git clone --recurse-submodules https://github.com/alimoussaoui178/4a-isi-projet-back.git
 cd 4a-isi-projet-back
 python -m venv .venv
 ```
+
+`--recurse-submodules` récupère aussi le front dans le dossier `front/`. Si le dépôt a été cloné sans cette option : `git submodule update --init`.
 
 Activer le venv, à faire à chaque nouveau terminal :
 
@@ -48,11 +50,26 @@ pip install -r requirements.txt
 fastapi dev
 ```
 
+- Site (front) : http://localhost:8000/
 - API : http://localhost:8000/api
 - Documentation interactive (Swagger) : http://localhost:8000/docs
 - Test rapide : http://localhost:8000/api/health doit renvoyer `{"status": "ok"}`
 
 `fastapi dev` recharge le serveur à chaque modification de fichier. En production, on utilise `fastapi run` à la place.
+
+## Front servi par le back
+
+Le dépôt [4a-isi-projet-front](https://github.com/alimoussaoui178/4a-isi-projet-front) est inclus en **sous-module git** dans le dossier `front/`. FastAPI sert ses fichiers HTML, CSS et JS sur la racine `/` : le front et l'API ont la même origine, donc pas besoin de CORS.
+
+Les routes `/api` et `/docs` restent prioritaires sur les fichiers du front. Si le dossier `front/` n'existe pas, l'API démarre quand même : seule la racine `/` répond 404.
+
+Le sous-module pointe sur un commit précis du front. Pour récupérer les dernières pages poussées par l'équipe front :
+
+```bash
+git submodule update --remote front
+git add front
+git commit -m "Mise à jour du front"
+```
 
 ## Base de données
 
@@ -93,7 +110,7 @@ Toutes ont une valeur par défaut, pour que `fastapi dev` marche sans rien confi
 | `POLIEATHECK_DB` | Chemin du fichier SQLite | `polieatheck.db` |
 | `POLIEATHECK_SECRET` | Clé de signature des tokens JWT | une clé de développement : **à changer en production** |
 | `POLIEATHECK_CORS_ORIGINS` | Origines autorisées à appeler l'API depuis un autre serveur, séparées par des virgules | `http://localhost:5500,http://127.0.0.1:5500` (Live Server) |
-| `POLIEATHECK_FRONT_DIR` | Dossier du front servi sur `/` | à venir |
+| `POLIEATHECK_FRONT_DIR` | Dossier du front servi sur `/` | `front` (le sous-module) |
 
 La vraie clé secrète ne doit **jamais** être commitée. Exemple en PowerShell :
 
@@ -105,7 +122,8 @@ fastapi dev
 ## Organisation du code
 
 ```
-main.py            point d'entrée : crée l'app, le CORS, et branche les routers sous /api
+main.py            point d'entrée : crée l'app, le CORS, branche les routers sous /api et sert le front sur /
+front/             sous-module git : le dépôt 4a-isi-projet-front
 database.py        connexion SQLite, get_session, init_db
 models/            les 8 tables SQLModel (mêmes noms que le dépôt db)
 schemas/           le format JSON de l'API (ce que le front envoie et reçoit)
