@@ -75,13 +75,24 @@ git commit -m "Mise à jour du front"
 
 La base est un seul fichier SQLite, `polieatheck.db`. Il n'est pas versionné (`*.db` est dans le `.gitignore`) : chacun a sa propre base sur sa machine.
 
-**Création** : les 8 tables sont créées automatiquement au démarrage du serveur, par `init_db()` dans `database.py`, qui appelle `SQLModel.metadata.create_all()`. Cette fonction ne crée que les tables manquantes : elle ne touche ni aux tables ni aux données existantes.
+Le schéma de référence est le `schema.sql` du dépôt [4a-isi-projet-db](https://github.com/alimoussaoui178/4a-isi-projet-db). Les modèles de `models/` reprennent les mêmes tables, colonnes et contraintes. Les deux façons de créer la base donnent donc une base compatible avec le back.
 
-**Repartir de zéro** : arrêter le serveur, supprimer `polieatheck.db`, puis relancer `fastapi dev`.
+**En développement** (le plus simple) : les 8 tables sont créées automatiquement au démarrage du serveur, par `init_db()` dans `database.py`, qui appelle `SQLModel.metadata.create_all()`. Cette fonction ne crée que les tables manquantes : elle ne touche ni aux tables ni aux données existantes.
+
+**Avec le schéma et les données de démonstration du dépôt db** : à faire avant de lancer le serveur, depuis le dossier du dépôt db, avec l'outil `sqlite3` :
+
+```bash
+sqlite3 polieatheck.db < schema.sql
+sqlite3 polieatheck.db < seed.sql
+```
+
+Puis copier `polieatheck.db` dans le dossier du back, ou indiquer son chemin avec `POLIEATHECK_DB`. Au démarrage, `create_all()` voit que les tables existent déjà et ne fait rien.
+
+**Repartir de zéro** : arrêter le serveur, supprimer `polieatheck.db`, puis relancer `fastapi dev` (ou recréer la base avec `schema.sql`).
 
 Les clés étrangères sont activées à chaque connexion (`PRAGMA foreign_keys = ON`).
 
-> Le choix entre `create_all()` côté back et le `schema.sql` du dépôt db est encore à trancher avec l'équipe db. Pour l'instant, c'est le back qui crée les tables.
+> Si une table change, il faut modifier à la fois `schema.sql` dans le dépôt db et le modèle correspondant dans `models/`.
 
 ## Créer un compte administrateur
 
