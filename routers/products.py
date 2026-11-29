@@ -1,7 +1,6 @@
 """Routes des produits (contrat : section « Produits »).
 
-Palier 4 : lecture et écriture dans la vraie base (table products).
-Lecture publique, modification réservée à l'admin.
+Table products. Lecture publique, modification réservée à l'admin.
 """
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -30,7 +29,7 @@ def list_products(available: bool = False, session: Session = Depends(get_sessio
     query = select(Product).order_by(Product.name)
     if available:
         # ?available=true : seulement les produits disponibles ET en stock
-        query = query.where(Product.is_available == True, Product.stock > 0)  # noqa: E712
+        query = query.where(Product.is_available == True, Product.stock > 0)
     return session.exec(query).all()
 
 
@@ -83,7 +82,6 @@ def delete_product(
         session.commit()
     except IntegrityError:
         # Les clés étrangères de menu_products / order_items bloquent la suppression.
-        # Point ouvert du contrat (archivage ?) : en attendant, on refuse proprement.
         session.rollback()
         raise HTTPException(
             status_code=409,

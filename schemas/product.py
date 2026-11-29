@@ -33,13 +33,9 @@ class ProductUpdate(BaseModel):
     @field_validator("name", "price_cents", "stock", "is_available")
     @classmethod
     def refuser_null(cls, value):
-        """Refuse un null ENVOYÉ explicitement pour une colonne NOT NULL.
+        """Refuse {"name": null} : ces colonnes sont NOT NULL (erreur 422 au lieu de 500).
 
-        Sans ça, {"name": null} passait la validation puis SQLite le refusait :
-        erreur 500. Maintenant c'est une erreur 422 claire.
-        Un champ simplement absent n'est pas concerné : Pydantic ne lance pas
-        ce validateur sur les valeurs par défaut, seulement sur ce qui est envoyé.
-        (description peut rester null : sa colonne l'accepte.)
+        Un champ absent n'est pas vérifié : seulement ce que le front envoie.
         """
         if value is None:
             raise ValueError("ce champ ne peut pas être null")

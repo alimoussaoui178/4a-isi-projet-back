@@ -120,7 +120,6 @@ Toutes ont une valeur par défaut, pour que `fastapi dev` marche sans rien confi
 |---|---|---|
 | `POLIEATHECK_DB` | Chemin du fichier SQLite | `polieatheck.db` |
 | `POLIEATHECK_SECRET` | Clé de signature des tokens JWT | une clé de développement : **à changer en production** |
-| `POLIEATHECK_CORS_ORIGINS` | Origines autorisées à appeler l'API depuis un autre serveur, séparées par des virgules | `http://localhost:5500,http://127.0.0.1:5500` (Live Server) |
 | `POLIEATHECK_FRONT_DIR` | Dossier du front servi sur `/` | `front` (le sous-module) |
 
 La vraie clé secrète ne doit **jamais** être commitée. Exemple en PowerShell :
@@ -133,7 +132,7 @@ fastapi dev
 ## Organisation du code
 
 ```
-main.py            point d'entrée : crée l'app, le CORS, branche les routers sous /api et sert le front sur /
+main.py            point d'entrée : crée l'app, branche les routers sous /api et sert le front sur /
 front/             sous-module git : le dépôt 4a-isi-projet-front
 database.py        connexion SQLite, get_session, init_db
 models/            les 8 tables SQLModel (mêmes noms que le dépôt db)

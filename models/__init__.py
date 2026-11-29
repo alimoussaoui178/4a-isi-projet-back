@@ -6,14 +6,3 @@ ce qui est nécessaire avant create_all().
 
 from models.accounts import Order, OrderItem, User
 from models.catalogue import ClosingDay, Menu, MenuProduct, MenuWeekday, Product
-
-__all__ = [
-    "User",
-    "Product",
-    "Menu",
-    "MenuProduct",
-    "MenuWeekday",
-    "ClosingDay",
-    "Order",
-    "OrderItem",
-]

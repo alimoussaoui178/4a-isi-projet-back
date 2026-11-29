@@ -30,7 +30,6 @@ def menu_est_servi(menu: Menu, day: date) -> bool:
         return False
     if menu.end_date is not None and day > menu.end_date:
         return False
-    # Convention : 0 = lundi ... 6 = dimanche, comme date.weekday() en Python.
-    # Si l'équipe choisit 0 = dimanche : remplacer par (day.weekday() + 1) % 7
+    # Convention de l'équipe : 0 = lundi ... 6 = dimanche, comme date.weekday() en Python.
     jours_servis = {w.weekday for w in menu.weekdays}
     return day.weekday() in jours_servis
