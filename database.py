@@ -10,7 +10,7 @@ import os
 from sqlalchemy import event
 from sqlmodel import Session, SQLModel, create_engine
 
-import models  # noqa: F401  (enregistre les 8 tables dans SQLModel.metadata)
+import models  # enregistre les 8 tables dans SQLModel.metadata (nécessaire pour create_all)
 
 # Chemin du fichier .db : variable d'environnement, sinon polieatheck.db à côté du code.
 # Le fichier n'est pas versionné (*.db dans le .gitignore).

@@ -24,7 +24,7 @@ Réponse à la partie « Extension : analyse » de l'énoncé : à partir de not
 | Toutes les entrées validées par **Pydantic** (422 sinon) | `schemas/` | Pas de données inattendues jusqu'à la base |
 | Requêtes SQL faites par l'ORM (paramètres liés) | `routers/` | Pas d'injection SQL |
 | Contraintes `CHECK`, clés étrangères et **transaction** sur les commandes | `models/`, `routers/orders.py` | Le stock ne peut jamais devenir négatif, même avec deux commandes simultanées |
-| **CORS** limité aux origines de développement | `main.py` | Un site tiers ne peut pas appeler l'API depuis le navigateur d'un utilisateur |
+| Front **servi par le back**, à la même adresse que l'API, sans CORS | `main.py` | Aucun autre site n'est autorisé à appeler l'API depuis le navigateur d'un utilisateur |
 
 ### 1.2 Faiblesses identifiées et améliorations proposées
 
@@ -34,7 +34,7 @@ Réponse à la partie « Extension : analyse » de l'énoncé : à partir de not
 | 2 | Le serveur parle en **HTTP** | Mots de passe et tokens lisibles sur le réseau | **HTTPS** avec un reverse proxy (Nginx ou Caddy + Let's Encrypt) sur l'IAAS ou le Raspberry |
 | 3 | **Pas de limite de tentatives** sur le login ni sur l'inscription | Attaque par force brute sur un mot de passe ; création massive de comptes | Limiter le nombre de requêtes par IP (ex. bibliothèque `slowapi`), bloquer temporairement après plusieurs échecs |
 | 4 | **Pas de révocation des tokens** : changer de mot de passe n'invalide pas les anciens | Un token volé reste utilisable jusqu'à 24 h | Durée plus courte (15 à 60 min) avec un *refresh token*, ou une colonne `token_version` dans `users`, incrémentée au changement de mot de passe et vérifiée dans le token |
-| 5 | Le front garde le token dans le **localStorage** | Une faille XSS côté front permettrait de voler le token | Cookie `HttpOnly` + `SameSite` (avec protection CSRF), ou au minimum une *Content Security Policy* et `textContent` au lieu de `innerHTML` côté front |
+| 5 | Le front garde le token dans le **sessionStorage** | Une faille XSS côté front permettrait de voler le token | Cookie `HttpOnly` + `SameSite` (avec protection CSRF), ou au minimum une *Content Security Policy* et `textContent` au lieu de `innerHTML` côté front |
 | 6 | Au login, le hash n'est calculé que **si le nom existe** | La différence de temps de réponse peut révéler si un nom existe | Vérifier un hash factice quand l'utilisateur n'existe pas, pour un temps de réponse constant |
 | 7 | `create_admin.py` reçoit le mot de passe **en argument** | Il reste visible dans l'historique du terminal | Le demander avec `getpass` (saisie masquée) |
 | 8 | Politique de mot de passe minimale (**8 caractères**) | Mots de passe faciles à deviner après un changement | Longueur minimale plus grande et refus des mots de passe les plus courants |

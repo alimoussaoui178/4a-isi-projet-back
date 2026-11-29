@@ -5,9 +5,6 @@ from datetime import date
 from pydantic import BaseModel, Field, model_validator
 
 # Jours de la semaine : 0 = lundi ... 6 = dimanche (comme date.weekday() en Python).
-# Point encore ouvert dans le contrat : si l'équipe choisit 0 = dimanche,
-# seule la fonction menu_est_servi() de regles.py est à adapter.
-Weekday = int
 
 
 class Availability(BaseModel):
@@ -20,7 +17,7 @@ class Availability(BaseModel):
 
     start_date: date | None = None
     end_date: date | None = None
-    weekdays: list[Weekday] = Field(default_factory=lambda: [0, 1, 2, 3, 4, 5, 6])
+    weekdays: list[int] = [0, 1, 2, 3, 4, 5, 6]
 
     @model_validator(mode="after")
     def check_coherence(self):
@@ -35,7 +32,7 @@ class Availability(BaseModel):
         return self
 
 
-class MenuProduct(BaseModel):
+class MenuProductOut(BaseModel):
     """Produit d'un menu, tel qu'il apparaît dans Menu.products."""
 
     id: int
@@ -49,7 +46,7 @@ class MenuCreate(BaseModel):
     description: str | None = None
     price_cents: int = Field(ge=0)
     product_ids: list[int] = Field(min_length=1)
-    availability: Availability = Field(default_factory=Availability)
+    availability: Availability = Availability()
 
 
 class MenuOut(BaseModel):
@@ -59,5 +56,5 @@ class MenuOut(BaseModel):
     name: str
     description: str | None
     price_cents: int
-    products: list[MenuProduct]
+    products: list[MenuProductOut]
     availability: Availability

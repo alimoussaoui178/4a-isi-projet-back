@@ -46,7 +46,7 @@ def get_current_user(
     try:
         payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
         user_id = int(payload["sub"])
-    except (jwt.InvalidTokenError, KeyError, ValueError):
+    except jwt.InvalidTokenError:
         raise HTTPException(status_code=401, detail="Token invalide ou expiré")
 
     user = session.get(User, user_id)

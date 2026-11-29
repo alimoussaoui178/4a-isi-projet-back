@@ -1,7 +1,6 @@
 """Routes des menus (contrat : section « Menus »).
 
-Palier 4 : lecture et écriture dans la vraie base
-(tables menus, menu_products, menu_weekdays).
+Tables menus, menu_products et menu_weekdays.
 L'admin peut créer, supprimer et régler la disponibilité d'un menu,
 mais pas le modifier : le seul PATCH porte sur availability.
 """
@@ -86,7 +85,7 @@ def create_menu(
 ):
     # 400 si un des product_ids n'existe pas
     products = []
-    for product_id in dict.fromkeys(body.product_ids):  # dict.fromkeys : retire les doublons
+    for product_id in set(body.product_ids):  # set : retire les doublons
         product = session.get(Product, product_id)
         if product is None:
             raise HTTPException(status_code=400, detail=f"Le produit {product_id} n'existe pas")

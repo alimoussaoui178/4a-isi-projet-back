@@ -33,9 +33,13 @@ def order_to_out(order: Order, session: Session) -> OrderOut:
     items = []
     for line in order_lines(order, session):
         if line.menu_id is not None:
-            kind, item_id, name = "menu", line.menu_id, session.get(Menu, line.menu_id).name
+            kind = "menu"
+            item_id = line.menu_id
+            name = session.get(Menu, line.menu_id).name
         else:
-            kind, item_id, name = "product", line.product_id, session.get(Product, line.product_id).name
+            kind = "product"
+            item_id = line.product_id
+            name = session.get(Product, line.product_id).name
         items.append(OrderItemOut(
             kind=kind,
             item_id=item_id,

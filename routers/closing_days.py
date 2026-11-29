@@ -1,7 +1,6 @@
 """Routes des jours de fermeture (contrat : section « Jours de fermeture »).
 
-Palier 4 : lecture et écriture dans la vraie base (table closing_days).
-Lecture publique (le front grise ces jours dans son calendrier).
+Table closing_days. Lecture publique (le front affiche ces jours), modification réservée à l'admin.
 """
 
 from datetime import date
