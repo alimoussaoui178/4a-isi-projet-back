@@ -5,6 +5,7 @@ import jwt
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pwdlib import PasswordHash
+from pwdlib.exceptions import UnknownHashError
 from sqlmodel import Session
 
 from database import get_session
@@ -23,7 +24,10 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(password: str, password_hash: str) -> bool:
-    return password_hasher.verify(password, password_hash)
+    try:
+        return password_hasher.verify(password, password_hash)
+    except UnknownHashError:
+        return False
 
 
 def create_access_token(user: User) -> str:
