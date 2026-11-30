@@ -18,6 +18,11 @@ Stack : Python 3.11, [FastAPI](https://fastapi.tiangolo.com/), [SQLModel](https:
 - [4a-isi-projet-front](https://github.com/alimoussaoui178/4a-isi-projet-front) : interface web en HTML, CSS et JavaScript
 - [4a-isi-projet-back](https://github.com/alimoussaoui178/4a-isi-projet-back) : ce dépôt
 
+## Documents de travail
+
+- [Contrat d'API (back ↔ front)](docs/contrat-api-back-front.pdf) : les routes, les formats JSON, les codes d'erreur et les tables, validés avec le front et la base avant de coder
+- [Plan de répartition back (Yazi - Ali)](docs/plan-repartition-back-yazi-ali.pdf) : qui fait quoi dans le back, les fichiers de chacun et le planning
+
 ## Installation
 
 À faire une seule fois, après le clone :
